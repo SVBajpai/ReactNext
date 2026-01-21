@@ -1,0 +1,32 @@
+name: Manual CI - ReactNext
+
+on:
+  workflow_dispatch:
+    inputs:
+      project:
+        description: "Select project to build"
+        required: true
+        default: "TodoList"
+        type: choice
+        options:
+          - TodoList
+          - React-app
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 18
+
+      - name: Install & Build selected project
+        run: |
+          cd ${{ github.event.inputs.project }}
+          npm install
+          npm run build
